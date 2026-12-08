@@ -35,7 +35,13 @@ jobs:
         run: |
           uv export --format requirements-txt --no-hashes --no-dev \
             --no-emit-workspace > audit-requirements.txt
-          uv run pip-audit --strict --desc -r audit-requirements.txt
+          # Two advisories sit behind exact upstream pins and cannot be relocked away:
+          # hermes-agent 0.17.0 pins certifi==2026.5.20 (PYSEC-2026-4320, a revoked CA in the
+          # bundle), and inspect-ai <0.3.240 caps fsspec at 2025.9.0 (PYSEC-2026-4217, code
+          # execution through ReferenceFileSystem, which runopsy never opens). Drop each
+          # ignore as soon as the upstream pin moves.
+          uv run pip-audit --strict --desc -r audit-requirements.txt \
+            --ignore-vuln PYSEC-2026-4320 --ignore-vuln PYSEC-2026-4217
 
       - name: Static analysis
         # Skips B101 (assert) since the test suite is built on it, and B404/B603 where

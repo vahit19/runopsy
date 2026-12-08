@@ -1,0 +1,5 @@
+# Fake bearer tokens in tests that prove the redactor and the vault never keep a secret.
+# They are fixtures, not credentials; the scan reads full history, so they are listed by fingerprint.
+0b254415771b0a0f3fa4e11e2ed13f622e9bf0c5:tests/test_adapter.py:curl-auth-header:98
+934f74a1ea82ff7eb037253a5843b274efda7a6f:tests/test_hermes.py:curl-auth-header:143
+0f003459dcf3237745e0cad39ecf7f8928b4c214:tests/test_replay_execution.py:curl-auth-header:77
